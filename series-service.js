@@ -20,3 +20,31 @@ export function getNextSeasonYear(show) {
   }
   return show.nextSeason.year;
 }
+
+// Part B: array functions
+
+export function getById(series, id) {
+  return series.find(item => item.id === id);
+}
+
+export function getSeasonsCount(series) {
+  return series.map(({ title, seasons }) => ({ title, seasons: seasons.length }));
+}
+
+export function hasTopEpisode(show, minRating) {
+  return show.seasons.some(({ episodes }) =>
+    episodes.some(({ rating }) => rating >= minRating)
+  );
+}
+
+export function getCreatorsFrom(series, country) {
+  const creators = series.map(item => item.creator);
+  return creators
+    .filter(creator => creator.country === country)
+    .map(creator => creator.name);
+}
+
+// toSorted returns a new array, so the original order is kept
+export function sortByStartYear(series) {
+  return series.toSorted((first, second) => first.startYear - second.startYear);
+}
