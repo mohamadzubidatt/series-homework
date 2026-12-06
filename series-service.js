@@ -50,7 +50,7 @@ export function sortByStartYear(series) {
 }
 
 // Part C: updates without changing the original
-// Every show we don't touch is returned as the same object.
+// Every show that isn't changed is returned as the same object.
 
 export function renameSeries(series, id, newTitle) {
   return series.map(item => {
