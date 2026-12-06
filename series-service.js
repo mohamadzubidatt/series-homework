@@ -48,3 +48,39 @@ export function getCreatorsFrom(series, country) {
 export function sortByStartYear(series) {
   return series.toSorted((first, second) => first.startYear - second.startYear);
 }
+
+// Part C: updates without changing the original
+// Every show we don't touch is returned as the same object.
+
+export function renameSeries(series, id, newTitle) {
+  return series.map(item => {
+    if (item.id !== id) {
+      return item;
+    }
+    return { ...item, title: newTitle };
+  });
+}
+
+export function addSeason(series, showId, season) {
+  return series.map(item => {
+    if (item.id !== showId) {
+      return item;
+    }
+    return { ...item, seasons: [...item.seasons, season] };
+  });
+}
+
+export function addEpisode(series, showId, seasonNumber, episode) {
+  return series.map(item => {
+    if (item.id !== showId) {
+      return item;
+    }
+    const newSeasons = item.seasons.map(season => {
+      if (season.number !== seasonNumber) {
+        return season;
+      }
+      return { ...season, episodes: [...season.episodes, episode] };
+    });
+    return { ...item, seasons: newSeasons };
+  });
+}
